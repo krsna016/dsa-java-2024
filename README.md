@@ -1,79 +1,105 @@
-# Java Dsa Foundations: Engineering & Computer Science Reference
+# Data Structures & Algorithms: Java Foundations
 
+[![Language: Java](https://img.shields.io/badge/Language-Java_11-ED8B00?logo=java&style=flat-square)]()
+[![Architecture: OOP](https://img.shields.io/badge/Architecture-Object_Oriented-0052CC?style=flat-square)]()
 [![Maintenance: Archived/Educational](https://img.shields.io/badge/Maintenance-Educational-blue.svg?style=flat-square)]()
-[![Code Quality: Staff-Level](https://img.shields.io/badge/Code_Quality-Standardized-3ECF8E?style=flat-square)]()
 
 ## Overview
-This repository serves as a localized reference library for fundamental computer science algorithms, data structures, and automation utilities. It has been strictly audited and standardized to maintain high-quality engineering conventions.
+This repository serves as an educational bridge translating classic theoretical Data Structures & Algorithms (DSA) literature into strictly typed Java 11 architectures. It focuses on taking academic pseudo-code and transforming it into functional, Object-Oriented memory management systems.
 
 ## Problem Statement
-Software engineers often lose track of fundamental algorithm implementations or foundational language syntaxes as they transition into specialized senior roles. This repository solves that by acting as a hardened, standardized, and easily searchable reference index for core computer science concepts and utility automation.
+A major friction point for engineers studying theoretical textbooks (e.g., Robert Lafore's algorithms) is that the textbook code is often outdated or written in pseudo-code that lacks modern architectural boundaries. This repository solves that gap by providing a modern, compile-ready Java implementation of classic data structures, ensuring that theoretical algorithms actually function in a strict JVM environment.
 
 ## Key Features
-- **Algorithmic Correctness:** Core implementations of critical data structures and algorithms.
-- **Strict Standardization:** Enforces uniform directory structures and markdown formatting across all scripts.
-- **Reference Architecture:** Serves as a historical and educational baseline for future architectural designs.
+- **Literature Translation:** Applied programmatic execution of theoretical concepts parsed directly from classical Data Structures literature.
+- **Strict OOP Abstractions:** Decouples core mechanics via Object-Oriented interfaces rather than utilizing flat scripting.
+- **Node-Level Memory Mechanics:** Explicit generic `Node<T>` classes demonstrating safe memory pointer manipulation for multiple linked-list architectures (Singly, Doubly, Circular).
+- **Time Complexity Matrices:** Mathematical proofs establishing execution speed bounds ($O(N)$ vs $O(1)$) implemented as explicit code commentary.
 
 ## Architecture
 
 ```mermaid
 graph TD
-    Root[Repository Root] --> Logic[Core Implementation Files]
-    Root --> Tests[Automated Testing Suites]
-    Logic --> Execution[Runtime Environment]
-    Tests --> CI[Continuous Integration Baseline]
+    Root[Java Foundations Archive] --> Literature[Theoretical Concepts]
+    Literature --> Impl[Concrete Java Implementations]
+    
+    Impl --> Linear[Linear Memory]
+    Impl --> NonLinear[Hierarchical Memory]
+    
+    Linear --> Arrays[O N Array Operations]
+    Linear --> LL[O 1 Head Pointer Nodes]
+    
+    NonLinear --> Trees[Binary Search Trees]
 ```
 
 ## Technology Stack
-- **Language:** Primary syntax (Python, Java, C, or JavaScript) dependent on module.
-- **Testing:** Native unit testing frameworks.
-- **Documentation:** GitHub Flavored Markdown (GFM).
+- **Language:** Java (JDK 11+)
+- **Testing:** Python `unittest` (Javac Wrapper)
+- **Documentation:** GitHub Flavored Markdown (GFM)
 
 ## Project Structure
 ```text
 java-dsa-foundations/
-├── src/ / main/             # Core logic and algorithm definitions
-├── tests/                   # Baseline integrity tests
-└── README.md                # System documentation
+├── src/
+│   ├── _1_TimeComplexity/       # Asymptotic analysis proofs
+│   ├── _3_SinglyLinkedList/     # Linear linked node mechanics
+│   ├── _6_Stacks/               # LIFO array/node wrappers
+│   └── Library_*/               # Reusable foundational core interfaces
+├── tests/                       # Automated compilation verification
+└── README.md                    # System documentation
 ```
 
 ## Installation
-Clone the repository to review the architectural patterns:
+Ensure the Java Development Kit (JDK) is installed natively on your OS.
 ```bash
 git clone https://github.com/krsna016/java-dsa-foundations.git
-cd java-dsa-foundations
+cd java-dsa-foundations/src
 ```
 
 ## Usage
-Navigate to the specific module or script and execute using the native compiler or interpreter.
+Compile and execute the specific driver class directly, mapping the sourcepath to resolve cross-package dependencies:
+```bash
+javac -sourcepath . _3_SinglyLinkedList/Main.java
+java _3_SinglyLinkedList.Main
+```
 
 ## Examples
-*Executing a standard reference script:*
-```bash
-# Example for Python environments
-python3 main.py
+*Example interface mapping for constant-time complexity implementations:*
+```java
+// Encapsulating core logic to guarantee O(1) Head Operations
+public class SinglyLinkedList {
+    private Node head;
+    
+    public void insert(int data) {
+        Node newNode = new Node(data);
+        newNode.next = head;
+        head = newNode;
+    }
+}
 ```
 
 ## Screenshots
 > [!NOTE]
-> *Educational and utility repositories execute via standard terminal output.*
+> *Educational algorithms execute via standard terminal output without GUI interactions.*
 
 ## Visual Demonstrations
 > [!NOTE]
 > *Terminal execution telemetry is standardized across all implementations.*
 
 ## Testing
-Baseline structural integrity tests are enforced to ensure that the repository logic can compile and execute without environment configuration errors.
+We utilize a dynamic Python subprocess wrapper to programmatically test `javac` compilation across all Java packages concurrently. This ensures that the deep package-level inheritance and interface contracts compile cleanly without missing dependencies.
+```bash
+python3 -m unittest discover tests/
+```
 
 ## Performance Notes
-- **Algorithmic Time Complexity:** Scripts and data structures within this repository are optimized for O(n) or O(log n) performance baselines where applicable.
+- **Garbage Collection Optimization:** The underlying code is structured to ensure that deleted nodes explicitly release their memory references, preventing the JVM Garbage Collector from encountering memory leaks during continuous execution loops.
 
 ## Future Improvements
-- **Containerization:** Wrap reference scripts in isolated Docker containers for immediate cross-platform execution.
-- **CI/CD:** Implement GitHub Actions to run the structural test suites continuously.
+- **Maven/Gradle Integration:** Refactor the repository to utilize a standard `pom.xml` or `build.gradle` file, allowing native integration of JUnit 5 testing frameworks rather than relying on subprocess wrappers.
 
 ## Contributing
-This repository is primarily for personal reference and educational archival. Pull Requests fixing Big-O time complexity inefficiencies are welcome.
+This repository is primarily for personal reference and academic archival.
 
 ## License
 Licensed under the MIT License.
